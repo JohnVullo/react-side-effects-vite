@@ -12,4 +12,4 @@ o + enter
 
 This will open up the App in your browser.
 
-On display, a programming joke will be shown.  To receive another joke, click the "Get New Joke" button.
+On display, a programming joke will be shown.  To receive another joke, click the "Get a New Joke" button.
