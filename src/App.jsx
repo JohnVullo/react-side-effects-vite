@@ -1,26 +1,56 @@
+//Imports useState and useEffect hooks
 import { useState, useEffect } from 'react'
+
+//Imports JokeDisplay component
 import JokeDisplay from './components/JokeDisplay'
+
+//Imports FetchButton component
 import FetchButton from './components/FetchButton'
 
 function App() {
-  // Step 1: Create state variables for `joke` and `loading`
 
-  // Step 2: Use `useEffect` to call a function that fetches a joke when the component mounts
+  //Creates state variable joke set to empty
+  const [joke, setJoke] = useState("")
 
-  // Step 3: Define a function that fetches a programming joke from an API
-  // - Start by setting `loading` to true
-  // - Fetch a joke from "https://v2.jokeapi.dev/joke/Programming?type=single"
-  // - Update the `joke` state with the fetched joke
-  // - Set `loading` to false once the joke is loaded
-  // - Handle any errors in the `.catch` block
+  //Creates state variable loading set to false
+  const [loading, setLoading] = useState(false)
+
+  //Function that fetches joke from API when called
+  function fetchJoke() {
+    //Sets loading state to ttrue
+    setLoading(true)
+
+    //Fetches joke from API
+    fetch("https://v2.jokeapi.dev/joke/Programming?type=single")
+    .then(response => response.json())
+    .then(data => {
+      //Sets joke variable to data.joke
+      setJoke(data.joke)
+
+      //Sets loading variable to false
+      setLoading(false)
+    })
+    .catch(error => { 
+      //If there's an error, console log
+      console.error("Error fetching joke.", error)
+      
+      //Sets loading variable to false
+      setLoading(false)}
+    )
+  }
+
+  //When mounted, calls fetchJoke function once
+  useEffect(() => fetchJoke(), [])
 
   return (
     <div className="app">
       <h1>Programming Jokes</h1>
-      {/* Step 4: Pass the necessary props to JokeDisplay */}
-      <JokeDisplay />
-      {/* Step 5: Pass the function to FetchButton so it can fetch a new joke on click */}
-      <FetchButton />
+      
+      {/* Sends joke and loading variables to JokeDisplay component */}
+      <JokeDisplay joke={joke} loading={loading}/>
+
+      {/* Sends fetchJoke function to FetchButton component */}
+      <FetchButton fetchJoke={fetchJoke}/>
     </div>
   )
 }
